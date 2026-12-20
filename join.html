@@ -36,7 +36,7 @@
 <script>(function(){var C=window.ROOTS_CFG||{},f=document.getElementById("rf"),o=document.getElementById("ro");
 function v(n){var e=f.elements[n];return e?String(e.value||"").trim():""}
 f.addEventListener("submit",function(ev){ev.preventDefault();
-var m=;var enc=encodeURIComponent(m);
+var m=["طلب إدراج في دليل الجذور","النشاط: "+v("type"),"الاسم: "+v("name"),"الإمارة والمنطقة: "+v("emirate")+" - "+v("area"),"الرخصة: "+v("lic")+" - "+v("auth"),"المنتجات والخدمات: "+v("products"),"الشهادات: "+(v("cert")||"لا يوجد"),"التواصل: "+v("contact")+" - "+v("phone"),"نشر الرقم: "+(f.elements.pub.checked?"موافق":"غير موافق"),"أقرّ بصحة البيانات وسريان الرخصة."].join("\n");var enc=encodeURIComponent(m);
 var h="<p><strong>الرسالة جاهزة. راجعها ثم أرسلها:</strong></p><textarea readonly rows='9' style='width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)'>"+m.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</textarea><p style='display:flex;flex-wrap:wrap;gap:8px'>";
 if(C.WA)h+="<a class='btn' href='https://wa.me/"+C.WA+"?text="+enc+"'>إرسال عبر واتساب</a>";
 if(C.EMAIL)h+="<a class='btn' href='mailto:"+C.EMAIL+"?subject="+encodeURIComponent("طلب إدراج في دليل الجذور")+"&body="+enc+"'>إرسال بالبريد</a>";
